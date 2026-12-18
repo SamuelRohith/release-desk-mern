@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useId, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
@@ -20,13 +20,14 @@ async function issueRequest(path = '', { method = 'GET', body, signal } = {}) {
 }
 
 function Select({ label, options, value, onChange, all, disabled }) {
-  return <label className="field">
-    <span>{label}</span>
-    <select value={value} onChange={event => onChange(event.target.value)} disabled={disabled}>
+  const id = useId()
+  return <div className="field">
+    <label htmlFor={id}>{label}</label>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)} disabled={disabled}>
       {all && <option value="">All</option>}
       {Object.entries(options).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
     </select>
-  </label>
+  </div>
 }
 
 function App() {

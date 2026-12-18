@@ -4,6 +4,12 @@ Release Desk is a small issue board for tracking software defects during release
 
 Built for the Frigga Cloud Software Developer Intern assessment.
 
+## Screenshots
+
+![Issue board with three sample defect reports](docs/screenshots/board.png)
+
+![Defect detail with reproduction steps and a status control](docs/screenshots/detail.png)
+
 ## Run locally
 
 Use Node.js 22.13 or later, npm and an accessible MongoDB instance. You can use a local MongoDB server or a MongoDB Atlas cluster.
@@ -50,6 +56,8 @@ npm run test:e2e
 ```
 
 The API suite checks the response and stored MongoDB data. The browser suite runs the built app against its own MongoDB instance and checks reporting, filtering, resolving, reopening, reload, retry after a failed save and keyboard navigation at phone width. Test databases are disposable. The first run may download a MongoDB binary and Chromium.
+
+The production build, eight API integration tests and three browser workflow tests passed. The API tests include an API process restart. The browser tests include keyboard navigation at phone width.
 
 ## Known limitations
 

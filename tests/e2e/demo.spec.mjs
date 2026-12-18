@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test'
 test('board is usable by keyboard at phone width', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 })
   await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Issue board' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('button', { name: 'Report issue' })).toBeFocused()
   await page.keyboard.press('Tab')
