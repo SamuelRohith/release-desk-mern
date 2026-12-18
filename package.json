@@ -1,0 +1,18 @@
+{
+  "name": "release-desk-mern",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "test:api": "node --test server/test/issues.test.mjs",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "concurrently": "^9.2.1"
+  }
+}
